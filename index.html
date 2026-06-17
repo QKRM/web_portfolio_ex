@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Web Portfolio — 3 Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b; --panel:#141417; --line:#26262b;
+    --txt:#f4f4f5; --muted:#9a9aa3; --accent:#e7ff52;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  header{padding:90px 0 50px;border-bottom:1px solid var(--line)}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:20px;
+  }
+  h1{font-size:clamp(40px,7vw,86px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+  h1 .dim{color:var(--muted)}
+  .sub{margin-top:24px;max-width:620px;color:var(--muted);font-size:18px}
+  .meta{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt);font-weight:600}
+
+  /* grid */
+  section{padding:64px 0 120px}
+  .grid{display:grid;gap:40px}
+  @media(min-width:980px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;display:grid;grid-template-columns:1fr;
+  }
+  @media(min-width:980px){
+    .card{grid-template-columns:360px 1fr}
+    .card.flip{grid-template-columns:1fr 360px}
+    .card.flip .info{order:2}
+  }
+  .info{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .num{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:14px;letter-spacing:.1em}
+  .info h2{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+  .info p{color:var(--muted);font-size:15px}
+  .stack{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+  .btn{
+    margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:#0a0a0b;font-weight:700;font-size:15px;
+    padding:13px 22px;border-radius:10px;transition:transform .15s ease,opacity .15s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn .arr{transition:transform .15s}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* live preview frame */
+  .preview{position:relative;background:#000;min-height:420px;border-left:1px solid var(--line)}
+  .card.flip .preview{border-left:0;border-right:1px solid var(--line)}
+  @media(max-width:979px){.preview{border-left:0;border-top:1px solid var(--line)}}
+  .preview .bar{
+    height:38px;display:flex;align-items:center;gap:7px;padding:0 14px;
+    background:#1b1b1f;border-bottom:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+  }
+  .dot{width:11px;height:11px;border-radius:50%}
+  .preview .url{margin-left:10px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .framebox{position:relative;width:100%;height:520px;overflow:hidden}
+  .framebox iframe{
+    border:0;position:absolute;top:0;left:0;
+    width:1280px;height:1733px;
+    transform:scale(.406);transform-origin:0 0;background:#fff;
+  }
+  .framebox .click{
+    position:absolute;inset:0;cursor:pointer;
+    display:flex;align-items:flex-end;justify-content:flex-end;padding:18px;
+    background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.45));
+    opacity:0;transition:opacity .2s;
+  }
+  .framebox:hover .click{opacity:1}
+  .click span{background:rgba(255,255,255,.92);color:#000;font-weight:600;font-size:13px;padding:8px 14px;border-radius:8px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">// Web Portfolio · 3 Projects</div>
+    <h1>세 개의 프로젝트를<br><span class="dim">한 곳에서</span> 보다.</h1>
+    <p class="sub">각기 다른 브랜드 콘셉트로 제작한 React + Vite 웹 프로젝트 3종. 아래에서 실시간 미리보기를 확인하고, 클릭하면 전체 화면으로 열립니다.</p>
+    <div class="meta">
+      <span><b>3</b> Projects</span>
+      <span><b>React 19</b> + Vite</span>
+      <span><b>TypeScript</b> · Tailwind</span>
+      <span>Deployed on <b>GitHub Pages</b></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="grid">
+
+      <!-- 1. lelabo / ESSENCE LAB -->
+      <article class="card">
+        <div class="info">
+          <div class="num">01 / 03</div>
+          <div class="tag">Fragrance · Branding</div>
+          <h2>ESSENCE LAB</h2>
+          <p>아티장 향수 연구소 콘셉트의 리디자인. 모션 인터랙션과 아카이브형 제품 진열, 장바구니 드로어까지 구현한 풀스크린 브랜드 사이트.</p>
+          <div class="stack">
+            <span class="chip">React 19</span><span class="chip">Tailwind v4</span>
+            <span class="chip">Motion</span><span class="chip">React Router</span>
+          </div>
+          <a class="btn" href="./lelabo-redesign/" target="_blank" rel="noopener">전체 화면으로 열기 <span class="arr">→</span></a>
+        </div>
+        <div class="preview">
+          <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">/lelabo-redesign/</span></div>
+          <div class="framebox">
+            <iframe src="./lelabo-redesign/" loading="lazy" title="ESSENCE LAB"></iframe>
+            <a class="click" href="./lelabo-redesign/" target="_blank" rel="noopener"><span>새 탭에서 열기 ↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. rom-nd -->
+      <article class="card flip">
+        <div class="info">
+          <div class="num">02 / 03</div>
+          <div class="tag">Cosmetics · Showcase</div>
+          <h2>ROM&amp;ND</h2>
+          <p>풀블리드 이미지 슬라이드와 영상 배경을 활용한 코스메틱 쇼케이스. 가볍고 빠른 Vite 8 + React 19 단일 페이지 구성.</p>
+          <div class="stack">
+            <span class="chip">React 19</span><span class="chip">Vite 8</span>
+            <span class="chip">TypeScript</span>
+          </div>
+          <a class="btn" href="./rom-nd/" target="_blank" rel="noopener">전체 화면으로 열기 <span class="arr">→</span></a>
+        </div>
+        <div class="preview">
+          <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">/rom-nd/</span></div>
+          <div class="framebox">
+            <iframe src="./rom-nd/" loading="lazy" title="ROM&ND"></iframe>
+            <a class="click" href="./rom-nd/" target="_blank" rel="noopener"><span>새 탭에서 열기 ↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. sereniq / web_portfolio2 -->
+      <article class="card">
+        <div class="info">
+          <div class="num">03 / 03</div>
+          <div class="tag">Skincare · Sustainability</div>
+          <h2>SERENIQ</h2>
+          <p>친환경 리사이클을 테마로 한 스킨케어 브랜드 사이트. 영상 히어로와 제품 리뷰 섹션, Gemini 기반 인터랙션을 포함한 프리미엄 랜딩.</p>
+          <div class="stack">
+            <span class="chip">React 19</span><span class="chip">Tailwind v4</span>
+            <span class="chip">Motion</span><span class="chip">@google/genai</span>
+          </div>
+          <a class="btn" href="./web_portfolio2/" target="_blank" rel="noopener">전체 화면으로 열기 <span class="arr">→</span></a>
+        </div>
+        <div class="preview">
+          <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">/web_portfolio2/</span></div>
+          <div class="framebox">
+            <iframe src="./web_portfolio2/" loading="lazy" title="SERENIQ"></iframe>
+            <a class="click" href="./web_portfolio2/" target="_blank" rel="noopener"><span>새 탭에서 열기 ↗</span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px">
+    <span>© 2026 Web Portfolio</span>
+    <span>Built with React + Vite · GitHub Pages</span>
+  </div>
+</footer>
+</body>
+</html>
